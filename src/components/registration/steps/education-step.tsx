@@ -51,7 +51,7 @@ export default function EducationStep({
     const minimumGraduationMonth = `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, "0")}`;
 
     return (
-        <Card className="w-full max-w-md">
+        <Card className="w-full max-w-2xl">
             <CardHeader>
                 <CardTitle>Education</CardTitle>
                 <CardDescription>Tell us about your studies.</CardDescription>

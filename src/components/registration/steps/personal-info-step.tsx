@@ -21,12 +21,16 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import {
     Combobox,
+    ComboboxChip,
+    ComboboxChips,
+    ComboboxChipsInput,
     ComboboxContent,
     ComboboxEmpty,
     ComboboxInput,
     ComboboxItem,
     ComboboxList,
-    useComboboxAnchor
+    useComboboxAnchor,
+    ComboboxValue,
 } from "@/components/ui/combobox";
 import {
     ethnicityOptions,
@@ -42,23 +46,28 @@ import type { createUserProfileValues } from "@/lib/validators/user-profile";
 type PersonalInfoStepProps = {
     form: UseFormReturn<createUserProfileValues>;
     onBack: () => void;
+    calendarMonth: Date;
+    onCalendarMonthChange: (month: Date) => void;
     headingRef: React.RefObject<HTMLHeadingElement | null>;
 };
 
 export default function PersonalInfoStep({
     form,
     onBack,
-    
+    calendarMonth,
+    onCalendarMonthChange,
 }: PersonalInfoStepProps) {
     const [countryQuery, setCountryQuery] = useState(() => {
     const savedCode = form.getValues("country");
     return countries.find((country) => country.code === savedCode)?.name ?? "";
     });
 
+    const anchor = useComboboxAnchor()
+
     return (
-        <Card className="w-full max-w-md">
+        <Card className="w-full max-w-2xl">
             <CardHeader>
-                <CardTitle>Personal Information</CardTitle>
+                <CardTitle>Demographic Information</CardTitle>
                 <CardDescription>Tell us a little about yourself.</CardDescription>
             </CardHeader>
             <CardContent>
@@ -75,34 +84,36 @@ export default function PersonalInfoStep({
                     control={form.control}
                     render={({ field, fieldState }) => {
                         const selectedRaces = field.value ?? [];
-
                         return (
                             <Field data-invalid={fieldState.invalid}>
                                 <FieldLabel>Race</FieldLabel>
-                                <div className="grid gap-2">
-                                    {raceOptions.map((race, index) => {
-                                        const id = `race-${index}`;
-
-                                        return (
-                                            <div key={race} className="flex items-center gap-2">
-                                                <Checkbox
-                                                    id={id}
-                                                    checked={selectedRaces.includes(race)}
-                                                    aria-invalid={fieldState.invalid}
-                                                    aria-describedby={fieldState.error ? "race-error" : undefined}
-                                                    onCheckedChange={(checked) => {
-                                                        field.onChange(
-                                                            checked
-                                                                ? [...selectedRaces, race]
-                                                                : selectedRaces.filter((selectedRace) => selectedRace !== race),
-                                                        );
-                                                    }}
-                                                />
-                                                <Label htmlFor={id}>{race}</Label>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
+                                <Combobox
+                                    multiple
+                                    autoHighlight
+                                    items={raceOptions}
+                                    value={selectedRaces}
+                                    onValueChange={(value) => field.onChange(value)}
+                                >
+                                   <ComboboxChips ref={anchor}>
+                                    {selectedRaces.map((race) => (
+                                        <ComboboxChip key={race}>{race}</ComboboxChip>
+                                    ))}
+                                    <ComboboxChipsInput placeholder="Select race(s)" />
+                                    </ComboboxChips>
+                                    <ComboboxContent
+                                        anchor={anchor}
+                                        side="bottom"
+                                    >
+                                        <ComboboxEmpty>No matching races.</ComboboxEmpty>
+                                        <ComboboxList>
+                                            {raceOptions.map((race) => (
+                                                <ComboboxItem key={race} value={race}>
+                                                    {race}
+                                                </ComboboxItem>
+                                            ))}
+                                        </ComboboxList>
+                                    </ComboboxContent>
+                                </Combobox>
                                 {fieldState.error && <FieldError id="race-error" errors={[fieldState.error]} />}
                             </Field>
                         );
@@ -139,6 +150,8 @@ export default function PersonalInfoStep({
                                 aria-describedby={form.formState.errors.birthDate ? "birth-date-error" : undefined}
                                 aria-invalid={!!form.formState.errors.birthDate}
                                 mode="single"
+                                month={calendarMonth}
+                                onMonthChange={onCalendarMonthChange}
                                 selected={field.value ?? undefined}
                                 onSelect={(date) => field.onChange(date ?? undefined)}
                                 captionLayout="dropdown"

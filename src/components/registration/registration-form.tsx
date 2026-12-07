@@ -37,6 +37,7 @@ export default function RegistrationForm({
     const [reviewValues, setReviewValues] = useState<createUserProfileValues | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [draftLoadedForUser, setDraftLoadedForUser] = useState<string | null>(null);
+    const [birthDateCalendarMonth, setBirthDateCalendarMonth] = useState(() => new Date());
     const router = useRouter();
     const { data: session } = authClient.useSession();
     const email = session?.user?.email;
@@ -129,6 +130,10 @@ export default function RegistrationForm({
                 const parsedValues = createUserProfileSchema.partial().safeParse(values);
                 if (!parsedValues.success) {
                     throw new Error("Saved registration fields are invalid.");
+                }
+
+                if (parsedValues.data.birthDate) {
+                    setBirthDateCalendarMonth(parsedValues.data.birthDate);
                 }
 
                 const restoredValues = {
@@ -268,7 +273,7 @@ export default function RegistrationForm({
 
         return (
             <form onSubmit={handleFormSubmit} className={cn("flex flex-col gap-3 items-center", className)} {...props}>
-                 <div className="w-full max-w-md space-y-2" aria-label="Registration progress">
+                 <div className="w-full max-w-2xl space-y-2" aria-label="Registration progress">
                     <div className="flex justify-between text-sm">
                         <span className="font-medium">Registration progress</span>
                         <span aria-live="polite">Step {step} of {totalSteps}</span>
@@ -303,6 +308,8 @@ export default function RegistrationForm({
                     <PersonalInfoStep 
                         form={completeForm} 
                         onBack={() => setStep(1)} 
+                        calendarMonth={birthDateCalendarMonth}
+                        onCalendarMonthChange={setBirthDateCalendarMonth}
                         headingRef={stepHeadingRef}
                     />
                 )}

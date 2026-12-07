@@ -33,7 +33,7 @@ export default function NotificationStep({
 }: NotificationStepProps) {
    
     return (
-        <Card className="w-full max-w-md">
+        <Card className="w-full max-w-2xl">
             <CardHeader>
                 <CardTitle>Notifications</CardTitle>
                 <CardDescription>Choose whether you would like email updates.</CardDescription>

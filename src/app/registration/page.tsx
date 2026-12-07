@@ -33,16 +33,17 @@ export default async function RegistrationPage({
 
   return (
     <main className="mx-auto max-w-3xl p-4 sm:p-6">
-      <h1 className="text-2xl font-bold sm:text-3xl">
-        Complete Your Registration
-      </h1>
-
-      <p className="text-muted-foreground">
-        Tell us a little about yourself.
-      </p>
+      <header className="mb-8 space-y-3 sm:mb-10">
+        <h1 className="text-2xl font-bold sm:text-3xl">
+          Complete Your Registration
+        </h1>
+        <p className="text-muted-foreground">
+          Tell us a little about yourself.
+        </p>
+      </header>
 
       <RegistrationForm
-      profile={profile}
+        profile={profile}
       />
     </main>
   );

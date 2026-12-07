@@ -42,7 +42,7 @@ export default function ReviewStep({
       : "Not provided";
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-2xl">
       <CardHeader>
         <CardTitle>Review your registration</CardTitle>
         <CardDescription>

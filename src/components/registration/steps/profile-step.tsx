@@ -37,10 +37,10 @@ export default function ProfileStep({
     const email = session?.user?.email;
 
     return (
-        <Card className="w-full sm:max-w-md">
+        <Card className="w-full max-w-2xl">
             <CardHeader>
-                <CardTitle>Profile Settings</CardTitle>
-                <CardDescription>Update your profile information below.</CardDescription>
+                <CardTitle>Profile Overview</CardTitle>
+                <CardDescription>Review your profile information below.</CardDescription>
             </CardHeader>
             <CardContent>
                 <FieldGroup>

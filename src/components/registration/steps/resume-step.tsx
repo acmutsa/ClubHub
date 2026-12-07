@@ -33,7 +33,7 @@ export default function ResumeStep({
 }: ResumeStepProps) {
 
     return (
-        <Card className='w-full max-w-md'>
+        <Card className='w-full max-w-2xl'>
             <CardHeader>
                 <CardTitle className='font-semibold'>Feel free to upload your resume.</CardTitle>
                 <CardDescription>This is an optional step and is not necessary to complete registration.</CardDescription>
